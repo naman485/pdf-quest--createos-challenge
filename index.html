@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Cube Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif'],
+            serif: ['DM Serif Display', 'serif'],
+          },
+          colors: {
+            sand: {
+              50: '#FDFBF7',
+              100: '#F9F5ED',
+              200: '#F0E8D8',
+              300: '#E4D5B8',
+              400: '#C9B48E',
+              500: '#A89068',
+              600: '#8A7352',
+              700: '#6B5A42',
+              800: '#4A3F30',
+              900: '#2E2820',
+            },
+            accent: {
+              DEFAULT: '#3B5998',
+              light: '#5B7BC0',
+              dark: '#2A4073',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'DM Sans', sans-serif; }
+    .serif { font-family: 'DM Serif Display', serif; }
+    
+    .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+    .fade-up { animation: fadeUp 0.6s ease-out forwards; }
+    .fade-scale { animation: fadeScale 0.4s ease-out forwards; }
+    
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeScale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    
+    .option-card {
+      transition: all 0.2s ease;
+    }
+    .option-card:active {
+      transform: scale(0.97);
+    }
+    .option-card.selected {
+      border-color: #3B5998;
+      background: linear-gradient(135deg, rgba(59,89,152,0.06), rgba(91,123,192,0.04));
+      box-shadow: 0 0 0 2px rgba(59,89,152,0.15);
+    }
+    
+    .progress-fill {
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #3B5998, #5B7BC0);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .result-card {
+      animation: fadeUp 0.5s ease-out forwards;
+      opacity: 0;
+    }
+    .result-card:nth-child(1) { animation-delay: 0.1s; }
+    .result-card:nth-child(2) { animation-delay: 0.2s; }
+    .result-card:nth-child(3) { animation-delay: 0.3s; }
+    .result-card:nth-child(4) { animation-delay: 0.4s; }
+    .result-card:nth-child(5) { animation-delay: 0.5s; }
+    .result-card:nth-child(6) { animation-delay: 0.6s; }
+    .result-card:nth-child(7) { animation-delay: 0.7s; }
+    
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      font-size: 20px;
+    }
+    
+    .scroll-container {
+      height: 100dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    @media (max-height: 600px) {
+      .hero-section { padding-top: 2rem !important; padding-bottom: 1.5rem !important; }
+    }
+  </style>
+</head>
+<body class="bg-sand-50 text-sand-900 antialiased">
+
+  <div id="app" class="scroll-container">
+    <!-- Landing Screen -->
+    <div id="screen-landing" class="min-h-screen flex flex-col">
+      <div class="flex-1 flex flex-col items-center justify-center px-6 py-12 hero-section">
+        <div class="fade-up max-w-sm w-full text-center">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-accent/10 to-accent-light/5 border border-accent/10 flex items-center justify-center">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3B5998" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <h1 class="serif text-3xl sm:text-4xl text-sand-900 mb-3">The Cube Test</h1>
+          <p class="text-sand-500 text-base leading-relaxed mb-2">A personality test based on Kokology &mdash; the Japanese study of mind and spirit.</p>
+          <p class="text-sand-400 text-sm leading-relaxed mb-8">Close your eyes and imagine an open field. Answer 7 questions to reveal who you really are.</p>
+          
+          <button onclick="startTest()" class="btn-primary w-full text-white font-medium py-4 px-6 rounded-2xl text-base shadow-lg shadow-accent/20">
+            Begin the Journey
+          </button>
+          
+          <p class="text-sand-400 text-xs mt-5">Best played with friends &mdash; compare your results!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Screen -->
+    <div id="screen-question" class="min-h-screen flex flex-col hidden">
+      <!-- Top bar -->
+      <div class="sticky top-0 z-10 bg-sand-50/90 backdrop-blur-md border-b border-sand-200/60 px-5 py-3">
+        <div class="flex items-center justify-between mb-2">
+          <button onclick="goBack()" class="text-sand-400 hover:text-sand-600 transition-colors p-1 -ml-1">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span id="step-label" class="text-xs font-medium text-sand-400 tracking-wide uppercase"></span>
+          <div class="w-5"></div>
+        </div>
+        <div class="h-1 bg-sand-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-accent to-accent-light rounded-full progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Question Content -->
+      <div class="flex-1 px-5 py-6 max-w-lg mx-auto w-full">
+        <div id="question-container" class="fade-up">
+          <div class="mb-1">
+            <span id="question-icon" class="text-2xl"></span>
+          </div>
+          <h2 id="question-title" class="serif text-2xl text-sand-900 mb-2"></h2>
+          <p id="question-desc" class="text-sand-500 text-sm leading-relaxed mb-6"></p>
+          <div id="options-container" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Bottom button -->
+      <div class="sticky bottom-0 bg-sand-50/90 backdrop-blur-md border-t border-sand-200/60 px-5 py-4">
+        <button id="next-btn" onclick="nextQuestion()" disabled class="btn-primary w-full text-white font-medium py-4 px-6 rounded-2xl text-base shadow-lg shadow-accent/20">
+          Continue
+        </button>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="screen-results" class="min-h-screen hidden">
+      <div class="px-5 py-8 max-w-lg mx-auto w-full">
+        <div class="text-center mb-8 fade-up">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-accent/10 to-accent-light/5 border border-accent/10 flex items-center justify-center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3B5998" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+              <line x1="9" y1="9" x2="9.01" y2="9"/>
+              <line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+          </div>
+          <h1 class="serif text-2xl text-sand-900 mb-2">Your Personality Revealed</h1>
+          <p class="text-sand-400 text-sm">Here's what your vision says about you.</p>
+        </div>
+        <div id="results-container" class="space-y-4 pb-6"></div>
+        <div class="pt-4 pb-8 space-y-3 fade-up" style="animation-delay: 0.8s; opacity: 0;">
+          <button onclick="shareResults()" class="w-full bg-sand-900 text-sand-50 font-medium py-4 px-6 rounded-2xl text-base transition-all active:scale-[0.97]">
+            Share with Friends
+          </button>
+          <button onclick="resetTest()" class="w-full bg-sand-100 text-sand-600 font-medium py-4 px-6 rounded-2xl text-base border border-sand-200 transition-all active:scale-[0.97]">
+            Take the Test Again
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const questions = [
+  {
+    id: 'field',
+    icon: '🌾',
+    title: 'The Field',
+    desc: 'Close your eyes and imagine an open field. What does this field look like?',
+    hint: 'The field represents your mind.',
+    options: [
+      { label: 'Dry and dead', value: 'dry', emoji: '🏜️' },
+      { label: 'Grassy and healthy', value: 'grassy', emoji: '🌿' },
+      { label: 'Well-trimmed and neat', value: 'trimmed', emoji: '✂️' },
+    ]
+  },
+  {
+    id: 'cube_texture',
+    icon: '🧊',
+    title: 'The Cube — Texture',
+    desc: 'You see a cube in the field. Reach out and touch it. What does the surface feel like?',
+    hint: 'The cube represents you.',
+    options: [
+      { label: 'Smooth', value: 'smooth', emoji: '🪨' },
+      { label: 'Rough', value: 'rough', emoji: '🧱' },
+      { label: 'Bumpy or spiky', value: 'bumpy', emoji: '🦔' },
+    ]
+  },
+  {
+    id: 'cube_color',
+    icon: '🎨',
+    title: 'The Cube — Color',
+    desc: 'Look at the cube again. What color is it?',
+    hint: 'The color reveals a deeper layer of your personality.',
+    options: [
+      { label: 'Red', value: 'red', emoji: '🔴' },
+      { label: 'Yellow', value: 'yellow', emoji: '🟡' },
+      { label: 'Blue', value: 'blue', emoji: '🔵' },
+      { label: 'Violet', value: 'violet', emoji: '🟣' },
+      { label: 'Grey', value: 'grey', emoji: '⚪' },
+      { label: 'Black', value: 'black', emoji: '⚫' },
+      { label: 'White', value: 'white', emoji: '🤍' },
+    ]
+  },
+  {
+    id: 'cube_material',
+    icon: '✨',
+    title: 'The Cube — Nature',
+    desc: 'What is the cube made of? How does it exist in the field?',
+    hint: 'The material tells how you interact with the world.',
+    options: [
+      { label: 'Transparent — I can see right through it', value: 'transparent', emoji: '💎' },
+      { label: 'Water or ice — fragile and shifting', value: 'water', emoji: '🧊' },
+      { label: 'Hollow — empty on the inside', value: 'hollow', emoji: '📦' },
+      { label: 'Metal or rock — heavy and solid', value: 'solid', emoji: '🪨' },
+    ]
+  },
+  {
+    id: 'ladder',
+    icon: '🪜',
+    title: 'The Ladder',
+    desc: 'A ladder appears in the field. How long is it and where is it relative to the cube?',
+    hint: 'The ladder reflects your goals and friendships.',
+    options: [
+      { label: 'Short and leaning on the cube', value: 'short_near', emoji: '🤝' },
+      { label: 'Short but far from the cube', value: 'short_far', emoji: '🎯' },
+      { label: 'Long and leaning on the cube', value: 'long_near', emoji: '🚀' },
+      { label: 'Long and far from the cube', value: 'long_far', emoji: '🌌' },
+    ]
+  },
+  {
+    id: 'horse',
+    icon: '🐴',
+    title: 'The Horse',
+    desc: 'A horse appears. What color is it and what is it doing?',
+    hint: 'The horse symbolizes your ideal partner.',
+    options: [
+      { label: 'Brown horse, grazing nearby', value: 'brown_near', emoji: '🤎' },
+      { label: 'Black horse, running in the distance', value: 'black_far', emoji: '🖤' },
+      { label: 'White horse, standing close', value: 'white_near', emoji: '🤍' },
+      { label: 'Colorful or unique horse, playing', value: 'other_play', emoji: '🦄' },
+    ]
+  },
+  {
+    id: 'flowers',
+    icon: '🌸',
+    title: 'The Flowers',
+    desc: 'Flowers appear in the field. How many do you see?',
+    hint: 'Flowers represent your family and social world.',
+    options: [
+      { label: 'Just a few, close to the cube', value: 'few_near', emoji: '🌷' },
+      { label: 'Just a few, scattered around', value: 'few_far', emoji: '🌼' },
+      { label: 'They\'re everywhere!', value: 'many', emoji: '🌺' },
+    ]
+  },
+  {
+    id: 'weather',
+    icon: '🌤️',
+    title: 'The Weather',
+    desc: 'What is the weather like in your field right now?',
+    hint: 'Weather reflects your outlook on life.',
+    options: [
+      { label: 'Bright and sunny', value: 'sun', emoji: '☀️' },
+      { label: 'Windy', value: 'wind', emoji: '💨' },
+      { label: 'Rainy', value: 'rain', emoji: '🌧️' },
+      { label: 'Foggy and misty', value: 'fog', emoji: '🌫️' },
+    ]
+  },
+  {
+    id: 'storm',
+    icon: '⛈️',
+    title: 'The Storm',
+    desc: 'A storm forms. How intense is it and where is it relative to the cube?',
+    hint: 'The storm represents stress in your life.',
+    options: [
+      { label: 'Mild, off in the distance', value: 'mild_far', emoji: '🌥️' },
+      { label: 'Mild, passing over the cube', value: 'mild_near', emoji: '🌦️' },
+      { label: 'Intense, but in the distance', value: 'strong_far', emoji: '⛅' },
+      { label: 'Intense, right above the cube', value: 'strong_near', emoji: '⛈️' },
+    ]
+  }
+];
+
+const interpretations = {
+  field: {
+    dry: { title: 'Pessimistic Outlook', text: 'Your mind feels drained right now. You may be going through a rough patch, but remember — fields can always be replanted.' },
+    grassy: { title: 'Optimistic Spirit', text: 'Your mind is flourishing. You see the world as full of possibility and your natural state is one of growth and hope.' },
+    trimmed: { title: 'Analytical & Cautious', text: 'Your mind is orderly and precise. You like things well-organized and approach life with careful thought before action.' },
+  },
+  cube_texture: {
+    smooth: { title: 'Gentle Soul', text: 'You are a gentle person who takes care not to hurt others or make them feel uncomfortable. People feel safe around you.' },
+    rough: { title: 'Straightforward & Honest', text: 'You tell it like it is. Honesty is your policy, even when the truth might sting a little. People respect your directness.' },
+    bumpy: { title: 'Sharp & Critical', text: 'You have high standards and aren\'t afraid to point out flaws. This can push people to grow — or push them away.' },
+  },
+  cube_color: {
+    red: { title: 'The Adventurer', text: 'You are physically active and enjoy rich sensory experiences. Life is meant to be felt, tasted, and lived to the fullest.' },
+    yellow: { title: 'The Social Individual', text: 'You are sociable and cherish your individuality. Your warmth draws people in, but you never lose sight of who you are.' },
+    blue: { title: 'The Wise Idealist', text: 'You are intelligent and respect others\' ideals. You seek depth in conversation and meaning in everything you do.' },
+    violet: { title: 'The Perfectionist', text: 'You are intelligent and mysterious, with a perfectionist streak. There\'s always more to you than meets the eye.' },
+    grey: { title: 'The Unshakable', text: 'You are self-confident, independent, and not easily rattled. When the world shakes, you stay grounded.' },
+    black: { title: 'The Independent', text: 'You have a strong sense of individuality and independence. You value your alone time and your own inner world.' },
+    white: { title: 'The Kind Spirit', text: 'You are kind, independent, and self-reliant. People admire your quiet strength and genuine compassion.' },
+  },
+  cube_material: {
+    transparent: { title: 'Deeply Sincere', text: 'You let others see how you truly feel inside. Your confidence in showing your inner thoughts makes you deeply authentic.' },
+    water: { title: 'Sensitive & Adaptive', text: 'External forces shape you significantly — relationships, social pressure, environment. You are fluid and deeply empathetic.' },
+    hollow: { title: 'Surface-Focused', text: 'You care most about how you present yourself to the world. But don\'t underestimate what\'s within — there\'s more than you show.' },
+    solid: { title: 'Rock-Solid Integrity', text: 'Your personality is unbreakable. No external force can bend your will. You are dominant, consistent, and deeply principled.' },
+  },
+  ladder: {
+    short_near: { title: 'Grounded & Connected', text: 'Your goals are realistic, and your friends can always lean on you. You keep things close and your bonds are strong.' },
+    short_far: { title: 'Realistic but Guarded', text: 'Your goals are achievable, but you keep people at arm\'s length. Letting others in could open doors you haven\'t imagined.' },
+    long_near: { title: 'Ambitious & Loyal', text: 'You dream big and keep your friends close while doing it. Your ambition is fueled by the people who support you.' },
+    long_far: { title: 'Dreamer Walking Alone', text: 'Your aspirations are far-reaching, but you tend to walk the path solo. The climb is quieter, but the view is yours alone.' },
+  },
+  horse: {
+    brown_near: { title: 'Comfort & Reliability', text: 'You want a partner who feels like home — warm, dependable, and always nearby. No drama, just steady love.' },
+    black_far: { title: 'Mystery & Independence', text: 'You\'re drawn to someone dominant, seductive, and sophisticated — but who also gives you plenty of room to breathe.' },
+    white_near: { title: 'Loyalty Above All', text: 'Trust and loyalty are everything. You want a partner who is fully committed and always by your side.' },
+    other_play: { title: 'Originality & Challenge', text: 'You crave someone who fascinates you. A partner who is unique, unpredictable, and never boring.' },
+  },
+  flowers: {
+    few_near: { title: 'Tight Inner Circle', text: 'You keep your world small and meaningful. A few deep connections matter more to you than a thousand acquaintances.' },
+    few_far: { title: 'Selective & Independent', text: 'You have friends, but you maintain your distance. Quality over quantity, always.' },
+    many: { title: 'Social Butterfly', text: 'Your world is abundant with people who love you. Friends, family — you\'re never short on company or conversation.' },
+  },
+  weather: {
+    sun: { title: 'Optimistic & Carefree', text: 'You see the bright side of life. Problems don\'t weigh you down because you trust that good things are on the way.' },
+    wind: { title: 'Resilient Worrier', text: 'You worry about the future, but you don\'t let it flatten you. The winds blow, but you bend — never break.' },
+    rain: { title: 'Carrying Weight', text: 'You\'re dealing with some heavy stuff right now. The harder the rain you imagined, the bigger the challenges you\'re facing.' },
+    fog: { title: 'Searching for Clarity', text: 'There\'s uncertainty in your life. You may be struggling with identity or direction — but the fog always lifts eventually.' },
+  },
+  storm: {
+    mild_far: { title: 'Cool Under Pressure', text: 'Stress exists in your life, but it doesn\'t control you. You know all things pass and you manage anxiety well.' },
+    mild_near: { title: 'Aware but Balanced', text: 'You feel the stress, but you ride it out. It touches you without consuming you. That\'s real resilience.' },
+    strong_far: { title: 'Vigilant but Distant', text: 'You see big challenges on the horizon but you keep them at bay. You\'re watchful — preparing, not panicking.' },
+    strong_near: { title: 'Deeply Stressed', text: 'Stress hits you hard and close. It might be time to step back, breathe, and remember — you are not the storm.' },
+  }
+};
+
+const resultIcons = {
+  field: { emoji: '🌾', bg: 'bg-green-50', border: 'border-green-100' },
+  cube_texture: { emoji: '🧊', bg: 'bg-blue-50', border: 'border-blue-100' },
+  cube_color: { emoji: '🎨', bg: 'bg-purple-50', border: 'border-purple-100' },
+  cube_material: { emoji: '✨', bg: 'bg-amber-50', border: 'border-amber-100' },
+  ladder: { emoji: '🪜', bg: 'bg-orange-50', border: 'border-orange-100' },
+  horse: { emoji: '🐴', bg: 'bg-rose-50', border: 'border-rose-100' },
+  flowers: { emoji: '🌸', bg: 'bg-pink-50', border: 'border-pink-100' },
+  weather: { emoji: '🌤️', bg: 'bg-sky-50', border: 'border-sky-100' },
+  storm: { emoji: '⛈️', bg: 'bg-slate-50', border: 'border-slate-100' },
+};
+
+const sectionLabels = {
+  field: 'Your Mind',
+  cube_texture: 'Your Nature',
+  cube_color: 'Your Deeper Self',
+  cube_material: 'Your Core',
+  ladder: 'Goals & Friends',
+  horse: 'Ideal Partner',
+  flowers: 'Social World',
+  weather: 'Life Outlook',
+  storm: 'Stress & Resilience',
+};
+
+let currentStep = 0;
+let answers = {};
+
+function showScreen(id) {
+  document.querySelectorAll('#app > div').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.getElementById(id).scrollTop = 0;
+}
+
+function startTest() {
+  currentStep = 0;
+  answers = {};
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function goBack() {
+  if (currentStep > 0) {
+    currentStep--;
+    renderQuestion();
+  } else {
+    showScreen('screen-landing');
+  }
+}
+
+function renderQuestion() {
+  const q = questions[currentStep];
+  const total = questions.length;
+  const pct = ((currentStep) / total) * 100;
+
+  document.getElementById('step-label').textContent = `${currentStep + 1} of ${total}`;
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('question-icon').textContent = q.icon;
+  document.getElementById('question-title').textContent = q.title;
+  document.getElementById('question-desc').textContent = q.desc;
+
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const isSelected = answers[q.id] === opt.value;
+    const card = document.createElement('button');
+    card.className = `option-card w-full flex items-center gap-3.5 p-4 rounded-2xl border ${isSelected ? 'selected border-accent' : 'border-sand-200 bg-white'} text-left`;
+    card.style.animationDelay = (i * 0.06) + 's';
+    card.innerHTML = `
+      <span class="text-xl leading-none">${opt.emoji}</span>
+      <span class="text-sm font-medium text-sand-800 flex-1">${opt.label}</span>
+      <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all ${isSelected ? 'border-accent bg-accent' : 'border-sand-300'}">
+        ${isSelected ? '<svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}
+      </span>
+    `;
+    card.onclick = () => selectOption(q.id, opt.value);
+    container.appendChild(card);
+  });
+
+  const hint = document.createElement('p');
+  hint.className = 'text-xs text-sand-400 mt-5 text-center italic';
+  hint.textContent = q.hint;
+  container.appendChild(hint);
+
+  document.getElementById('next-btn').disabled = !answers[q.id];
+  document.getElementById('next-btn').textContent = currentStep === total - 1 ? 'See My Results' : 'Continue';
+
+  // Re-trigger animation
+  const qc = document.getElementById('question-container');
+  qc.classList.remove('fade-up');
+  void qc.offsetWidth;
+  qc.classList.add('fade-up');
+}
+
+function selectOption(qid, value) {
+  answers[qid] = value;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (!answers[questions[currentStep].id]) return;
+
+  if (currentStep < questions.length - 1) {
+    currentStep++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  showScreen('screen-results');
+  const container = document.getElementById('results-container');
+  container.innerHTML = '';
+
+  const orderedKeys = ['field', 'cube_texture', 'cube_color', 'cube_material', 'ladder', 'horse', 'flowers', 'weather', 'storm'];
+
+  orderedKeys.forEach(key => {
+    const val = answers[key];
+    if (!val || !interpretations[key] || !interpretations[key][val]) return;
+
+    const interp = interpretations[key][val];
+    const meta = resultIcons[key] || { emoji: '✦', bg: 'bg-sand-100', border: 'border-sand-200' };
+
+    const card = document.createElement('div');
+    card.className = `result-card bg-white rounded-2xl border border-sand-200/80 p-5 shadow-sm`;
+    card.innerHTML = `
+      <div class="flex items-start gap-3.5">
+        <div class="icon-circle ${meta.bg} border ${meta.border} mt-0.5">${meta.emoji}</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-[11px] font-medium text-sand-400 uppercase tracking-wider mb-0.5">${sectionLabels[key] || key}</p>
+          <h3 class="font-semibold text-sand-900 text-base mb-1.5">${interp.title}</h3>
+          <p class="text-sand-500 text-sm leading-relaxed">${interp.text}</p>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function shareResults() {
+  const orderedKeys = ['field', 'cube_texture', 'cube_color', 'cube_material', 'ladder', 'horse', 'flowers', 'weather', 'storm'];
+  let text = '🧊 My Cube Test Results\n\n';
+
+  orderedKeys.forEach(key => {
+    const val = answers[key];
+    if (!val || !interpretations[key] || !interpretations[key][val]) return;
+    const interp = interpretations[key][val];
+    const meta = resultIcons[key] || { emoji: '✦' };
+    text += `${meta.emoji} ${sectionLabels[key]}: ${interp.title}\n`;
+  });
+
+  text += '\nTake the test yourself! ' + window.location.href;
+
+  if (navigator.share) {
+    navigator.share({ title: 'My Cube Test Results', text: text }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('#screen-results button');
+      const original = btn.textContent;
+      btn.textContent = 'Copied to clipboard!';
+      setTimeout(() => btn.textContent = original, 2000);
+    });
+  }
+}
+
+function resetTest() {
+  currentStep = 0;
+  answers = {};
+  showScreen('screen-landing');
+}
+</script>
+</body>
+</html>
